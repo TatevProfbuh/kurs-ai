@@ -274,17 +274,17 @@ body:has(#lessonShow[open]){overflow:hidden}
 </div>
 
 <script>
-const L={"cod": {"t": "Codex", "u": "https://openai.com/codex/"}, "cl": {"t": "Claude Code", "u": "https://code.claude.com/docs/ru/quickstart"}, "bp": {"t": "1С:Бухгалтерия", "u": "https://v8.1c.ru/buhv8/"}, "odata": {"t": "Как устроен OData в 1С", "u": "https://v8.1c.ru/platforma/rest-interfeys/"}, "42": {"t": "42Clouds · настройка OData", "u": "https://42clouds.com/ru-ru/techdocs/interfeys-odata-vozmozhnosti-i-nastroyka/"}, "fresh": {"t": "1С:Фреш · доступ к данным", "u": "https://1cfresh.com/articles/data_odata"}, "max": {"t": "Открыть MAX", "u": "https://web.max.ru/"}, "partner": {"t": "Открыть MAX для партнёров", "u": "https://business.max.ru/"}, "bot": {"t": "Создание бота и группы", "u": "https://dev.max.ru/help/chatbots"}, "giga": {"t": "GigaChat API", "u": "https://developers.sber.ru/portal/products/gigachat-api"}, "studio": {"t": "Студия разработчика Сбера", "u": "https://developers.sber.ru/studio"}, "speech": {"t": "SaluteSpeech · по желанию", "u": "https://developers.sber.ru/docs/ru/salutespeech/overview"}, "cloud": {"t": "Timeweb Cloud", "u": "https://timeweb.cloud/"}, "server": {"t": "Как создать сервер", "u": "https://timeweb.cloud/docs/cloud-servers/manage-servers/create-server"}, "maxProfile": {"t": "MAX · вход и подтверждение профиля", "u": "https://dev.max.ru/docs/maxbusiness/connection/"}, "maxCreate": {"t": "MAX · создание и модерация бота", "u": "https://dev.max.ru/docs/chatbots/bots-create/create/"}, "maxToken": {"t": "MAX · где получить токен", "u": "https://dev.max.ru/docs/chatbots/bots-create/manage/"}, "gigaProject": {"t": "GigaChat API · проект физлица", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-create-project"}, "gigaKey": {"t": "GigaChat API · ключ авторизации", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-using-api"}, "gigaBusiness": {"t": "GigaChat API · для ИП и юрлиц", "u": "https://developers.sber.ru/docs/ru/gigachat/legal-quickstart"}, "maxApi": {"t": "MAX · доступ к API", "u": "https://dev.max.ru/docs/chatbots/bots-coding/prepare/"}, "gigaCert": {"t": "GigaChat API · сертификаты", "u": "https://developers.sber.ru/docs/ru/gigachat/certificates"}, "tls": {"t": "MDN · как работает HTTPS", "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"}, "chatgpt": {"t": "Открыть ChatGPT", "u": "https://chatgpt.com/"}, "claudeChat": {"t": "Открыть Claude", "u": "https://claude.ai/"}};
+const L={"cod": {"t": "Codex", "u": "https://openai.com/codex/"}, "cl": {"t": "Claude Code", "u": "https://code.claude.com/docs/ru/quickstart"}, "bp": {"t": "1С:Бухгалтерия", "u": "https://v8.1c.ru/buhv8/"}, "odata": {"t": "Как устроен OData в 1С", "u": "https://v8.1c.ru/platforma/rest-interfeys/"}, "42": {"t": "42Clouds · настройка OData", "u": "https://42clouds.com/ru-ru/techdocs/interfeys-odata-vozmozhnosti-i-nastroyka/"}, "fresh": {"t": "1С:Фреш · доступ к данным", "u": "https://1cfresh.com/articles/data_odata"}, "max": {"t": "Открыть MAX", "u": "https://web.max.ru/"}, "partner": {"t": "Открыть MAX для партнёров", "u": "https://business.max.ru/"}, "bot": {"t": "Создание бота и группы", "u": "https://dev.max.ru/help/chatbots"}, "giga": {"t": "GigaChat API", "u": "https://developers.sber.ru/portal/products/gigachat-api"}, "studio": {"t": "Студия разработчика Сбера", "u": "https://developers.sber.ru/studio"}, "speech": {"t": "SaluteSpeech · по желанию", "u": "https://developers.sber.ru/docs/ru/salutespeech/overview"}, "cloud": {"t": "Timeweb Cloud", "u": "https://timeweb.cloud/"}, "server": {"t": "Как создать сервер", "u": "https://timeweb.cloud/docs/cloud-servers/manage-servers/create-server"}, "maxProfile": {"t": "MAX · вход и подтверждение профиля", "u": "https://dev.max.ru/docs/maxbusiness/connection/"}, "maxCreate": {"t": "MAX · создание и модерация бота", "u": "https://dev.max.ru/docs/chatbots/bots-create/create/"}, "maxToken": {"t": "MAX · где получить токен", "u": "https://dev.max.ru/docs/chatbots/bots-create/manage/"}, "gigaProject": {"t": "GigaChat API · проект физлица", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-create-project"}, "gigaKey": {"t": "GigaChat API · ключ авторизации", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-using-api"}, "gigaBusiness": {"t": "GigaChat API · для ИП и юрлиц", "u": "https://developers.sber.ru/docs/ru/gigachat/legal-quickstart"}, "maxApi": {"t": "MAX · доступ к API", "u": "https://dev.max.ru/docs/chatbots/bots-coding/prepare/"}, "gigaCert": {"t": "GigaChat API · сертификаты", "u": "https://developers.sber.ru/docs/ru/gigachat/certificates"}, "tls": {"t": "MDN · как работает HTTPS", "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"}, "chatgpt": {"t": "Открыть ChatGPT", "u": "https://chatgpt.com/"}, "claudeChat": {"t": "Открыть Claude", "u": "https://claude.ai/"}, "gigaPlatform": {"t": "Открыть GigaPlatform AI Studio", "u": "https://aistudio.giga.chat/"}, "gigaPlatformKey": {"t": "GigaPlatform · API-ключ", "u": "https://aistudio.giga.chat/api-keys"}, "gigaPlatformDocs": {"t": "GigaPlatform · инструкция по API", "u": "https://aistudio.giga.chat/docs/api"}, "gigaPlatformLimits": {"t": "GigaPlatform · лимиты и ошибки", "u": "https://aistudio.giga.chat/docs/api/errors"}, "gigaCheck": {"t": "Скачать проверку ключа для Mac", "u": "modul-5-proverka-klyucha.py"}};
 const LESSONS = [
  {
   "id": "l0",
   "no": "5.0",
-  "title": "MAX и GigaChat API",
+  "title": "MAX и ключ GigaPlatform AI Studio",
   "block": "Технический старт",
-  "can": "создать учебного бота, найти его токен и подготовить ключ авторизации GigaChat API.",
+  "can": "создать учебного бота MAX, понять, когда появится его токен, и отдельно проверить API-ключ GigaPlatform AI Studio.",
   "need": [
    "Профиль MAX для партнёров",
-   "Сбер ID для доступа GigaChat API как физлицо",
+   "Сбер ID для входа в GigaPlatform AI Studio",
    "Менеджер паролей",
    "ChatGPT или Claude для учебных вопросов"
   ],
@@ -329,8 +329,8 @@ const LESSONS = [
         ],
         [
          "Доступ к модели GigaChat",
-         "Studio Сбера → проект GigaChat API → «Настройки API» → «Получить ключ»",
-         "Ключ авторизации (Authorization Key) и тип доступа (Scope)"
+         "GigaPlatform AI Studio → «API-ключ» → «Создать ключ»",
+         "Ключ сохранён, проверка возвращает HTTP 200 и список моделей"
         ],
         [
          "Учебный чат",
@@ -353,7 +353,7 @@ const LESSONS = [
      {
       "flow": [
        "Создать бота MAX",
-       "Получить ключ GigaChat",
+       "Получить и проверить ключ AI Studio",
        "Сверить готовность в учебном чате",
        "Оформить ТЗ и учебную базу",
        "Проверить подключение",
@@ -361,7 +361,7 @@ const LESSONS = [
       ]
      },
      {
-      "note": "Ключ GigaChat уже показывали в уроке 1.6 с 3:18. Если он у вас сохранён, проверьте доступ к проекту и тип доступа. Чтобы пройти всё с нуля, откройте «Все шаги»."
+      "note": "В уроке 1.6 показан прежний кабинет Сбера. В 5.0 новый ключ получаем в GigaPlatform AI Studio. Порядок для новой и прежней схем зависит от вашей учебной сборки."
      },
      {
       "note": "Сервер разбираем по ходу практики. В 5.1 выбираем готовый учебный экземпляр или свою установку по инструкции к сборке. Перед 5.2 бот уже должен быть запущен. В 5.3 смотрим состояние службы, журнал и резервные копии."
@@ -475,61 +475,74 @@ const LESSONS = [
     ]
    },
    {
-    "h": "Создайте проект GigaChat API",
-    "s": "Studio Сбера · вход и выбор проекта",
+    "h": "Откройте GigaPlatform AI Studio",
+    "s": "Сбер ID → «API-ключ»",
     "short": false,
     "c": [
      {
       "steps": [
-       "Если готовили ключ в 1.6, зайдите в тот проект и проверьте, есть ли у вас к нему доступ. Убедитесь, что сохранили Authorization Key. При наличии проекта переходите к следующему экрану.",
-       "Если проект делаете впервые как физлицо, откройте Studio и войдите через Сбер ID. Выберите «Создать проект» → «AI-модели» → «GigaChat API».",
-       "Укажите название «Учебный первичник», прочитайте условия и завершите создание. Если доступ оформляется на ИП или юрлицо, откройте отдельную инструкцию и до оплаты уточните, какой тип доступа проверен с вашей сборкой."
+       "Для нового ключа откройте GigaPlatform AI Studio и войдите со Сбер ID.",
+       "В левом меню выберите «API-ключ». Для этого пути отдельный проект или пространство в прежней Studio создавать не нужно.",
+       "Если у вас сохранился ключ из урока 1.6, отметьте, что он из прежнего GigaChat API. Уточните совместимость с вашей учебной сборкой перед подключением."
       ]
      },
      {
       "links": [
-       "studio",
-       "gigaProject",
-       "gigaBusiness"
+       "gigaPlatform",
+       "gigaPlatformKey",
+       "gigaPlatformDocs"
       ]
      },
      {
-      "note": "Нужен кабинет, где у проекта видны настройки API. Переписка в обычном чате GigaChat может быть доступна и без этого проекта."
+      "note": "На этом уроке готовим доступ к модели через API для учебного примера. Подключение компании и платный доступ оформляются отдельно."
      }
     ]
    },
    {
-    "h": "Сохраните ключ GigaChat и тип доступа",
-    "s": "Studio → «Настройки API» → «Получить ключ»",
+    "h": "Создайте и проверьте ключ AI Studio",
+    "s": "Ключ за кадром · в записи только результат",
     "short": false,
     "c": [
      {
       "steps": [
-       "Откройте проект GigaChat API. Выберите «Настройки API» → «Получить ключ». Если кнопка недоступна, проверьте, есть ли у вас роль владельца или администратора проекта.",
-       "Сохраните значение поля Authorization Key в менеджере паролей как «GigaChat API — учебный первичник». Если выпускаете новый ключ в существующем проекте, сначала выясните, какие подключения используют прежний ключ.",
-       "Посмотрите значение поля Scope. Оно обозначает тип доступа, для проекта физлица — GIGACHAT_API_PERS. Запишите тип доступа отдельно. Временный Access token программа получает при подключении."
+       "На странице «API-ключ» нажмите «Создать ключ» вне записи экрана. Сохраните значение в менеджере паролей. После закрытия окна ключ больше не показывается.",
+       "Если активный ключ AI Studio уже есть и сохранён, используйте его для проверки. Перевыпуск сразу отключает прежний ключ этого кабинета.",
+       "На Mac скачайте проверочный файл в «Загрузки» и выполните команду ниже в Терминале. В ответ на приглашение вставьте ключ и нажмите Enter. Ввод скрыт."
       ]
      },
      {
       "links": [
-       "gigaKey"
+       "gigaPlatformKey",
+       "gigaCheck"
       ]
      },
      {
       "prompt": {
-       "l": "Если возникла ошибка · в учебный чат",
-       "t": "Я остановилась на техническом шаге модуля 5. Спроси, где я нахожусь: в MAX для партнёров или Studio, какой раздел открыла и что вижу на экране. По названию раздела и обезличенному статусу дай один следующий шаг по официальной инструкции и объясни, какой результат я должна увидеть. Не спрашивай значения токена MAX, Authorization Key, Client Secret, пароли и коды."
+       "l": "Терминал на Mac · если файл сохранён в «Загрузки»",
+       "t": "python3 ~/Downloads/modul-5-proverka-klyucha.py"
       }
+     },
+     {
+      "note": "В демонстрации получили «HTTP 200. Ключ принят, получен список моделей: 3». Ваш список может отличаться. HTTP 200 подтверждает доступ к списку моделей по ключу. Ответ на заявку через учебного бота проверим после его запуска."
+     },
+     {
+      "p": "Если вы работаете на другом компьютере или проверка завершилась ошибкой, откройте официальный пример «Список моделей». Для разбора сохраните только код или описание ошибки."
+     },
+     {
+      "links": [
+       "gigaPlatformDocs",
+       "gigaPlatformLimits"
+      ]
      }
     ]
    },
    {
     "h": "Откройте учебный чат и сверьте готовность",
-    "s": "После действий в MAX и Studio",
+    "s": "После действий в MAX и GigaPlatform AI Studio",
     "short": false,
     "c": [
      {
-      "p": "После шагов в MAX и Studio откройте ChatGPT или Claude и создайте новый учебный чат. Если MAX ещё проверяет профиль или карточку бота, укажите, на чём ждёте ответа. Для работы по папке проекта можно взять тот же промпт в Codex или Claude Code."
+      "p": "После шагов в MAX и GigaPlatform AI Studio откройте ChatGPT или Claude и создайте новый учебный чат. Если MAX ещё проверяет профиль или карточку бота, укажите, на чём ждёте ответа. Для работы по папке проекта можно взять тот же промпт в Codex или Claude Code."
      },
      {
       "links": [
@@ -540,11 +553,11 @@ const LESSONS = [
      {
       "prompt": {
        "l": "Скопируйте в ChatGPT или Claude · проверка готовности",
-       "t": "Я прошла техническую подготовку в MAX и GigaChat. Помоги сверить, что уже готово, и выбрать одно следующее действие.\n\nПрофиль MAX — [подтверждён / ожидает подтверждения / нужна помощь].\nКарточка бота — [одобрена / на модерации / ещё не создана].\nТокен MAX — [сохранён / ещё не получен].\nПроект GigaChat API — [есть / ещё нет].\nКлюч авторизации GigaChat — [сохранён / ещё не получен].\nТип доступа Scope — [известен / пока не знаю].\n\nСначала уточни пункты, которые я не заполнила. По моим ответам перечисли, что готово и что осталось. Если какой-то доступ ожидает подтверждения, отметь, где проверить статус, и предложи, какую часть ТЗ можно сделать в 5.1 уже сейчас. Если всё готово, задай первый вопрос для ТЗ: какую заявку должен принимать мой первичник? Дождись моего ответа. Не проси значения ключей, пароли, коды и данные клиентов. Подключение будем проверять после запуска учебной сборки."
+       "t": "Я прошла техническую подготовку в MAX и GigaChat. Помоги сверить, что уже готово, и выбрать одно следующее действие.\n\nПрофиль MAX — [подтверждён / ожидает подтверждения / нужна помощь].\nКарточка бота — [одобрена / на модерации / ещё не создана].\nТокен MAX — [сохранён / ещё не получен].\nКлюч GigaPlatform AI Studio — [сохранён / ещё не получен].\nПроверка ключа — [HTTP 200 и список моделей / ошибка без секретов / ещё не проверен].\n\nСначала уточни пункты, которые я не заполнила. По моим ответам перечисли, что готово и что осталось. Если какой-то доступ ожидает подтверждения, отметь, где проверить статус, и предложи, какую часть ТЗ можно сделать в 5.1 уже сейчас. Если всё готово, задай первый вопрос для ТЗ: какую заявку должен принимать мой первичник? Дождись моего ответа. Не проси значения ключей, пароли, коды и данные клиентов. Подключение будем проверять после запуска учебной сборки."
       }
      },
      {
-      "note": "Замените варианты в скобках своими статусами. Отметка «ключ сохранён» подтверждает подготовку к запуску. Работу сервисов проверим после запуска учебной сборки."
+      "note": "Замените варианты в скобках своими статусами. При HTTP 200 с полученным списком моделей отметьте, что API принимает ключ. Проверка связи MAX, модели и 1С будет в следующих уроках."
      }
     ]
    },
@@ -555,9 +568,9 @@ const LESSONS = [
     "c": [
      {
       "steps": [
-       "MAX. Профиль подтверждён, бот прошёл модерацию, ссылка открывает нужную карточку, токен сохранён.",
-       "GigaChat. Проект API доступен, ключ авторизации сохранён, Scope известен.",
-       "Учебная среда. Перейдите к 5.1, чтобы составить ТЗ и заполнить карточку базы. Для запуска понадобится инструкция к вашей версии сборки либо выделенный учебный экземпляр."
+       "MAX. Бот создан. Если карточка одобрена, сохраните токен в настройках. Если она на модерации, просто зафиксируйте статус.",
+       "GigaPlatform AI Studio. Ключ сохранён. Проверьте его вне записи и покажите только статус HTTP 200 и число полученных моделей.",
+       "Дальше — урок 5.1. Составьте ТЗ, проверьте учебную 1С и уточните версию сборки. Запуск на сервере и подключение бота — следующие этапы."
       ]
      },
      {
@@ -566,7 +579,7 @@ const LESSONS = [
      {
       "prompt": {
        "l": "Отметка для себя или преподавателя · без ключей и реквизитов",
-       "t": "MAX — готов / жду подтверждения профиля / жду модерации\nGigaChat API — готов / нужно уточнить доступ\nУчебный экземпляр или версия комплекта — …\nМой следующий шаг — …"
+       "t": "MAX — бот одобрен / на модерации\nТокен нового бота — сохранён / ещё не получен\nКлюч AI Studio — принят, HTTP 200 и список моделей / ошибка / ещё не проверен\nМой следующий шаг — …"
       }
      }
     ]
@@ -575,12 +588,12 @@ const LESSONS = [
   "hw": {
    "t": "Отметьте <em>готовность</em>",
    "tasks": [
-    "Проверить профиль MAX и статус бота",
-    "Сохранить токен MAX",
-    "Проверить проект GigaChat API и сохранить ключ",
-    "Записать Scope и следующий шаг"
+    "Проверить профиль MAX и записать статус модерации бота",
+    "Сохранить токен MAX, когда он станет доступен",
+    "Выпустить или найти сохранённый ключ GigaPlatform AI Studio",
+    "Проверить ключ и сохранить только итоговый статус"
    ],
-   "done": "вы знаете, где взять каждый ключ, какой тип доступа у проекта и что ещё нужно до запуска."
+   "done": "статус бота известен, ключ проверен по списку моделей или записано, что ещё нужно уточнить."
   }
  },
  {
@@ -724,7 +737,7 @@ const LESSONS = [
         ],
         [
          "GigaChat API",
-         "Есть проект для разбора текста заявок."
+         "Ключ получен и проверен. Известно, поддерживает ли учебная сборка этот способ авторизации."
         ],
         [
          "Учебный сервер",
@@ -766,12 +779,12 @@ const LESSONS = [
     "s": "Получение ключа разобрано в уроке 5.0",
     "c": [
      {
-      "p": "В Studio откройте проект GigaChat API. Проверьте, что у вас сохранён Authorization Key из раздела «Настройки API» и известен Scope. Для разбора текстовой заявки достаточно GigaChat API."
+      "p": "Если проходили новый урок 5.0, у вас сохранён ключ из GigaPlatform AI Studio и записан результат проверки списка моделей. Для запуска уточните, что учебная версия поддерживает именно этот способ подключения."
      },
      {
       "links": [
-       "studio",
-       "gigaKey"
+       "gigaPlatformKey",
+       "gigaPlatformDocs"
       ]
      }
     ],
@@ -805,20 +818,23 @@ const LESSONS = [
    },
    {
     "h": "Подключаем ключи к учебному боту",
-    "s": "Только для установленной сборки Neo",
+    "s": "Выберите инструкцию по типу ключа и версии сборки",
     "c": [
+     {
+      "note": "Ключ GigaPlatform AI Studio отправляется напрямую, без Scope. Прежняя схема Neo ожидает Authorization Key и Scope. Введите новый ключ только в сборку, где явно заявлена поддержка GigaPlatform AI Studio. Поддержка нового ключа в выдаваемой сборке пока не подтверждена."
+     },
      {
       "warn": "Команды neo в этом пособии относятся к показанной версии. Их вводит администратор своего учебного сервера с нужными правами. Если работаете на общем экземпляре, этот шаг выполняет его владелец."
      },
      {
       "prompt": {
        "t": "neo ключи",
-       "l": "В консоль своего учебного сервера с установленным Neo"
+       "l": "Только для совместимой сборки с прежним GigaChat API · в консоль учебного сервера"
       }
      },
      {
       "steps": [
-       "Вне записи введите токен учебного бота MAX, ключ и тип доступа GigaChat. Для текстового сценария пропустите голосовой сервис, если мастер это предлагает.",
+       "Для прежнего API используйте токен MAX, Authorization Key и Scope по инструкции к своей версии. Для GigaPlatform AI Studio дождитесь инструкции к поддерживаемой учебной сборке. Подключайте только тестового бота.",
        "Если ID пока неизвестен, согласуйте первый запуск с администратором. После запуска откройте личный чат бота и запросите свой числовой идентификатор.",
        "Администратор указывает свой ID в мастере. При повторном запуске проверьте существующие настройки. Мастер может заменить список администраторов и перезапускает службу."
       ]
@@ -1386,7 +1402,7 @@ const LESSONS = [
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-const link = k => `<a class="go" href="${L[k].u}" target="_blank" rel="noopener">${esc(L[k].t)}</a>`;
+const link = k => `<a class="go" href="${L[k].u}" ${k==="gigaCheck"?"download":'target="_blank" rel="noopener"'}>${esc(L[k].t)}</a>`;
 const cell = v => typeof v==='string' && v[0]==='@' ? link(v.slice(1)) : v;
 let view = '';
 
@@ -1488,7 +1504,7 @@ function studyShow(id,fast=false,start=0){
  const exitShow=()=>{let id=items[pos].l.id;dlg.close();if(location.hash!=='#'+id)location.hash=id};
  $('#modeShow').onclick=()=>{let a=items[pos];dlg.close();dlg.remove();studyShow(a.l.id,!fast,a.i)};
  $('#linksShow').onclick=()=>{const article=dlg.querySelector('article');if(article.dataset.svc){draw(pos);return}
- article.dataset.svc='1';article.innerHTML='<h2>Инструменты и сервисы</h2><p>Откройте нужный раздел в новой вкладке. Выберите один вариант размещения 1С.</p>'+[['Чат учебного проекта','cod','cl'],['1С и доступ к данным','bp','odata','42','fresh'],['MAX и регистрация бота','partner','maxProfile','maxCreate','maxToken','max'],['GigaChat API и голос','studio','gigaProject','gigaKey','gigaBusiness','speech'],['Размещение на сервере','cloud','server']].map(([t,...keys])=>'<h3 style="margin:20px 0 8px">'+t+'</h3><div class="resource">'+keys.map(link).join('')+'</div>').join('')+'<button class="btn primary" style="margin-top:24px" id="returnStep">Вернуться к шагу</button>';$('#returnStep').onclick=()=>draw(pos);dlg.scrollTop=0};
+ article.dataset.svc='1';article.innerHTML='<h2>Инструменты и сервисы</h2><p>Откройте нужный раздел в новой вкладке. Выберите один вариант размещения 1С.</p>'+[['Чат учебного проекта','cod','cl'],['1С и доступ к данным','bp','odata','42','fresh'],['MAX и регистрация бота','partner','maxProfile','maxCreate','maxToken','max'],['GigaChat API','gigaPlatform','gigaPlatformKey','gigaPlatformDocs','gigaPlatformLimits','studio','speech'],['Размещение на сервере','cloud','server']].map(([t,...keys])=>'<h3 style="margin:20px 0 8px">'+t+'</h3><div class="resource">'+keys.map(link).join('')+'</div>').join('')+'<button class="btn primary" style="margin-top:24px" id="returnStep">Вернуться к шагу</button>';$('#returnStep').onclick=()=>draw(pos);dlg.scrollTop=0};
  dlg.oncancel=e=>{e.preventDefault();exitShow()};
  pick.onchange=()=>draw(+pick.value);
  $('#backStep').onclick=()=>draw(pos-1);
