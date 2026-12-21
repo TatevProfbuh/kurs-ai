@@ -1,0 +1,210 @@
+cat > "$HOME/modul-5-2-proverka-svyazi.py" <<'END_MARK_LESSON_52_PY' && printf '%s\n' 'Файл проверки сохранён в домашней папке.'
+"""Один пробный ответ через MAX и GigaPlatform AI Studio."""
+
+import argparse
+import getpass
+import json
+import re
+import secrets
+import ssl
+import sys
+import time
+import warnings
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
+
+
+MAX_API = "https://platform-api2.max.ru"
+STUDIO_API = "https://api.aistudio.giga.chat/v1"
+
+
+class CheckError(Exception):
+    pass
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def request_json(opener, label, url, authorization, *, payload=None, timeout=20):
+    headers = {"Authorization": authorization, "Accept": "application/json"}
+    body = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    try:
+        with opener.open(Request(url, data=body, headers=headers), timeout=timeout) as response:
+            result = json.load(response)
+    except HTTPError as error:
+        with error:
+            instructions = {
+                401: "Проверьте значение и источник токена или ключа.",
+                403: "Проверьте статус бота или доступ к API в кабинете.",
+                409: "Проверьте, не запущена ли другая программа с этим токеном.",
+                429: "Достигнут лимит запросов. Повторите пробу позже.",
+            }
+            hint = instructions.get(error.code, "Сверьте доступность API и выбранную модель.")
+            raise CheckError(f"{label}: HTTP {error.code}. {hint}") from None
+    except URLError as error:
+        if isinstance(error.reason, ssl.SSLCertVerificationError):
+            raise CheckError(f"{label}: сертификат не прошёл проверку. Сверьте доверенные сертификаты на VPS.") from None
+        raise CheckError(f"{label}: не удалось соединиться с API по HTTPS.") from None
+    except ssl.SSLCertVerificationError:
+        raise CheckError(f"{label}: сертификат не прошёл проверку на VPS.") from None
+    except (TimeoutError, OSError):
+        raise CheckError(f"{label}: соединение прервано. Проверьте сеть и повторите пробу.") from None
+    except (ValueError, UnicodeError):
+        raise CheckError(f"{label}: API вернул ответ в неожиданном формате.") from None
+    if not isinstance(result, dict):
+        raise CheckError(f"{label}: API вернул ответ в неожиданном формате.")
+    return result
+
+
+def hidden_value(prompt):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        value = getpass.getpass(prompt).strip()
+    if not re.fullmatch(r"[!-~]{12,}", value):
+        raise CheckError("Вставьте значение целиком, без пробелов, кавычек и слова Bearer.")
+    return value
+
+
+def choose_model(opener, studio_auth, selected_model=None):
+    response = request_json(opener, "Список моделей AI Studio", STUDIO_API + "/models", studio_auth)
+    models = response.get("data")
+    if not isinstance(models, list):
+        raise CheckError("AI Studio: не удалось прочитать список моделей.")
+    model_ids = [
+        item["id"] for item in models
+        if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"]
+    ]
+    if not model_ids:
+        raise CheckError("AI Studio: для этого ключа список моделей пуст.")
+    print("AI Studio: список моделей получен.")
+    if selected_model is not None:
+        if selected_model not in model_ids:
+            raise CheckError("Выбранной модели нет в списке для этого ключа AI Studio.")
+        print(f"Выбрана модель {selected_model}.")
+        return selected_model
+    for i, model_id in enumerate(model_ids, 1):
+        print(f"  {i}. {model_id}")
+    while True:
+        raw = input("Введите номер текстовой модели GigaChat: ")
+        choice = re.sub(r"[\u200b\ufeff]|\x1b\[20[01]~", "", raw).strip()
+        if re.fullmatch(r"[1-9][0-9]{0,5}", choice) and int(choice) <= len(model_ids):
+            return model_ids[int(choice) - 1]
+        print("Такого номера в списке нет. Введите номер ещё раз.")
+
+
+def receive_probe(opener, max_token, bot_id):
+    probe = "Проверка " + secrets.token_hex(4).upper()
+    print(f"В личном чате с ботом отправьте в течение 2 минут: {probe}", flush=True)
+    end = time.monotonic() + 120
+    marker = None
+    while time.monotonic() < end:
+        query = {"timeout": 10, "limit": 20, "types": "message_created"}
+        if marker is not None:
+            query["marker"] = marker
+        reply = request_json(opener, "Получение сообщения MAX", MAX_API + "/updates?" + urlencode(query), max_token)
+        updates = reply.get("updates")
+        if not isinstance(updates, list):
+            raise CheckError("MAX: не удалось прочитать список событий.")
+        for update in updates:
+            if not isinstance(update, dict) or update.get("update_type") != "message_created":
+                continue
+            message = update.get("message") or {}
+            sender = message.get("sender") or {}
+            recipient = message.get("recipient") or {}
+            body = message.get("body") or {}
+            sender_id = sender.get("user_id")
+            if (
+                recipient.get("chat_type") == "dialog"
+                and recipient.get("user_id") == bot_id
+                and type(sender_id) is int
+                and sender_id != bot_id
+                and sender.get("is_bot") is not True
+                and body.get("text") == probe
+            ):
+                return sender_id
+        marker = reply.get("marker")
+        time.sleep(0.25)
+    raise CheckError("Не получена контрольная фраза. Откройте личный чат нужного бота, нажмите «Начать», если предлагается, и повторите проверку.")
+
+
+def run(opener, selected_model=None):
+    max_token = hidden_value("Токен бота MAX (ввод скрыт): ")
+    bot = request_json(opener, "Токен MAX", MAX_API + "/me", max_token)
+    bot_id = bot.get("user_id")
+    username = bot.get("username")
+    if bot.get("is_bot") is not True or type(bot_id) is not int or not username:
+        raise CheckError("MAX: не удалось определить никнейм бота по токену.")
+    print(f"MAX: токен принят. Бот @{username}.")
+    entered_name = input("Введите никнейм вашего отдельного тестового бота для сверки: ").strip().lstrip("@")
+    if entered_name.casefold() != username.casefold():
+        raise CheckError("Никнеймы не совпали. Откройте карточку нужного бота в MAX.")
+    subscriptions = request_json(opener, "Подписки MAX", MAX_API + "/subscriptions", max_token)
+    subscriptions = subscriptions.get("subscriptions")
+    if not isinstance(subscriptions, list):
+        raise CheckError("MAX: не удалось проверить подписки.")
+    if subscriptions:
+        raise CheckError("У бота есть активная подписка на события. Для этой проверки используйте отдельного бота без подписки и уже запущенной программы.")
+
+    studio_auth = "Bearer " + hidden_value("API-ключ GigaPlatform AI Studio (ввод скрыт): ")
+    model = choose_model(opener, studio_auth, selected_model)
+    sender_id = receive_probe(opener, max_token, bot_id)
+    print("MAX: контрольное сообщение получено.", flush=True)
+    result = request_json(
+        opener, "Ответ GigaChat", STUDIO_API + "/chat/completions", studio_auth, timeout=90,
+        payload={
+            "model": model,
+            "messages": [{"role": "user", "content": "Ответь одной короткой фразой: связь с GigaChat установлена."}],
+            "stream": False,
+        },
+    )
+    try:
+        answer = result["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise CheckError("AI Studio: текст ответа не найден. Проверьте доступную текстовую модель.") from None
+    if not isinstance(answer, str) or not answer.strip():
+        raise CheckError("AI Studio: ответ пуст. Повторите проверку с другой доступной текстовой моделью.")
+    print("AI Studio: ответ модели получен.", flush=True)
+    destination = MAX_API + "/messages?" + urlencode({"user_id": sender_id, "disable_link_preview": "true"})
+    response = request_json(
+        opener, "Отправка ответа в MAX", destination, max_token,
+        payload={"text": "Ответ GigaChat: " + answer.strip()[:500], "notify": False},
+    )
+    if not isinstance(response.get("message"), dict):
+        raise CheckError("MAX вернул ответ, но отправку сообщения подтвердить не удалось. Проверьте личный чат.")
+    print("MAX: ответ отправлен в личный чат. Проверка завершена.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ca-file", help="Путь к доверенному сертификату Минцифры в PEM, если его нет в системном хранилище.")
+    parser.add_argument("--model", help="Идентификатор текстовой модели из списка AI Studio.")
+    options = parser.parse_args()
+    if not sys.stdin.isatty():
+        print("Откройте интерактивную консоль VPS или войдите по SSH. В ней ввод ключей будет скрыт.")
+        return 2
+    try:
+        context = ssl.create_default_context()
+        if options.ca_file:
+            try:
+                context.load_verify_locations(cafile=options.ca_file)
+            except (OSError, ssl.SSLError):
+                raise CheckError("Не удалось прочитать указанный PEM-сертификат.") from None
+        run(build_opener(NoRedirect(), HTTPSHandler(context=context)), options.model)
+    except CheckError as error:
+        print(error)
+        return 1
+    except (getpass.GetPassWarning, EOFError, KeyboardInterrupt):
+        print("\nПроверка остановлена.")
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+END_MARK_LESSON_52_PY

@@ -59,7 +59,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column}
 nav.toc .sep{font:800 .66rem/1.3 var(--sans);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);padding:16px 0 6px}
 nav.toc .sep:first-child{padding-top:0}
-nav.toc button{display:grid;grid-template-columns:46px 1fr 20px;gap:6px;align-items:baseline;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 0}
+nav.toc button{display:grid;grid-template-columns:52px 1fr 20px;gap:6px;align-items:baseline;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 0}
 nav.toc .no{font:800 1.05rem/1 var(--sans);color:var(--terra);font-variant-numeric:tabular-nums}
 nav.toc .nm{font-size:.9rem;font-weight:600;line-height:1.3}
 nav.toc .ok{width:16px;height:16px;border:1.5px solid var(--line);align-self:center;display:grid;place-content:center}
@@ -251,13 +251,13 @@ body:has(#lessonShow[open]){overflow:hidden}
 
   <header class="cover">
     <div>
-      <div class="rubrics"><span class="rubric t">Модуль 5</span><span class="rubric b">Подготовка и 3 урока</span></div>
+      <div class="rubrics"><span class="rubric t">Модуль 5</span><span class="rubric b">4 урока и дополнительная практика</span></div>
       <h1>AI-<em>ПЕРВИЧНИК</em></h1>
       <p class="lede">Свой бот для работы с первичкой. От заявки в MAX до проверенного счёта в учебной 1С.</p>
       <div class="links" style="margin-top:16px"><a class="go" href="modul-5-instruktsiya.html">Пошаговая инструкция для ученика</a></div>
     </div>
     <div class="meter" aria-live="polite">
-      <b id="mCount">0 из 4</b><span>уроков отмечено пройденными</span>
+      <b id="mCount">0 из 5</b><span>уроков отмечено пройденными</span>
       <div class="mbar"><i id="mBar"></i></div>
     </div>
   </header>
@@ -274,7 +274,7 @@ body:has(#lessonShow[open]){overflow:hidden}
 </div>
 
 <script>
-const L={"cod": {"t": "Codex", "u": "https://openai.com/codex/"}, "cl": {"t": "Claude Code", "u": "https://code.claude.com/docs/ru/quickstart"}, "bp": {"t": "1С:Бухгалтерия", "u": "https://v8.1c.ru/buhv8/"}, "odata": {"t": "Как устроен OData в 1С", "u": "https://v8.1c.ru/platforma/rest-interfeys/"}, "42": {"t": "42Clouds · настройка OData", "u": "https://42clouds.com/ru-ru/techdocs/interfeys-odata-vozmozhnosti-i-nastroyka/"}, "fresh": {"t": "1С:Фреш · доступ к данным", "u": "https://1cfresh.com/articles/data_odata"}, "max": {"t": "Открыть MAX", "u": "https://web.max.ru/"}, "partner": {"t": "Открыть MAX для партнёров", "u": "https://business.max.ru/"}, "bot": {"t": "Создание бота и группы", "u": "https://dev.max.ru/help/chatbots"}, "giga": {"t": "GigaChat API", "u": "https://developers.sber.ru/portal/products/gigachat-api"}, "studio": {"t": "Студия разработчика Сбера", "u": "https://developers.sber.ru/studio"}, "speech": {"t": "SaluteSpeech · по желанию", "u": "https://developers.sber.ru/docs/ru/salutespeech/overview"}, "maxProfile": {"t": "MAX · вход и подтверждение профиля", "u": "https://dev.max.ru/docs/maxbusiness/connection/"}, "maxCreate": {"t": "MAX · создание и модерация бота", "u": "https://dev.max.ru/docs/chatbots/bots-create/create/"}, "maxToken": {"t": "MAX · где получить токен", "u": "https://dev.max.ru/docs/chatbots/bots-create/manage/"}, "gigaProject": {"t": "GigaChat API · проект физлица", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-create-project"}, "gigaKey": {"t": "GigaChat API · ключ авторизации", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-using-api"}, "gigaBusiness": {"t": "GigaChat API · для ИП и юрлиц", "u": "https://developers.sber.ru/docs/ru/gigachat/legal-quickstart"}, "maxApi": {"t": "MAX · доступ к API", "u": "https://dev.max.ru/docs/chatbots/bots-coding/prepare/"}, "gigaCert": {"t": "GigaChat API · сертификаты", "u": "https://developers.sber.ru/docs/ru/gigachat/certificates"}, "tls": {"t": "MDN · как работает HTTPS", "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"}, "chatgpt": {"t": "Открыть ChatGPT", "u": "https://chatgpt.com/"}, "claudeChat": {"t": "Открыть Claude", "u": "https://claude.ai/"}, "gigaPlatform": {"t": "Открыть GigaPlatform AI Studio", "u": "https://aistudio.giga.chat/"}, "gigaPlatformKey": {"t": "GigaPlatform · API-ключ", "u": "https://aistudio.giga.chat/api-keys"}, "gigaPlatformDocs": {"t": "GigaPlatform · инструкция по API", "u": "https://aistudio.giga.chat/docs/api"}, "gigaPlatformLimits": {"t": "GigaPlatform · лимиты и ошибки", "u": "https://aistudio.giga.chat/docs/api/errors"}, "gigaCheck": {"t": "Скачать проверку ключа для Mac", "u": "modul-5-proverka-klyucha.py"}};
+const L={"cod": {"t": "Codex", "u": "https://openai.com/codex/"}, "cl": {"t": "Claude Code", "u": "https://code.claude.com/docs/ru/quickstart"}, "bp": {"t": "1С:Бухгалтерия", "u": "https://v8.1c.ru/buhv8/"}, "odata": {"t": "Как устроен OData в 1С", "u": "https://v8.1c.ru/platforma/rest-interfeys/"}, "42": {"t": "42Clouds · настройка OData", "u": "https://42clouds.com/ru-ru/techdocs/interfeys-odata-vozmozhnosti-i-nastroyka/"}, "fresh": {"t": "1С:Фреш · доступ к данным", "u": "https://1cfresh.com/articles/data_odata"}, "max": {"t": "Открыть MAX", "u": "https://web.max.ru/"}, "partner": {"t": "Открыть MAX для партнёров", "u": "https://business.max.ru/"}, "bot": {"t": "Создание бота и группы", "u": "https://dev.max.ru/help/chatbots"}, "giga": {"t": "GigaChat API", "u": "https://developers.sber.ru/portal/products/gigachat-api"}, "studio": {"t": "Студия разработчика Сбера", "u": "https://developers.sber.ru/studio"}, "speech": {"t": "SaluteSpeech · по желанию", "u": "https://developers.sber.ru/docs/ru/salutespeech/overview"}, "maxProfile": {"t": "MAX · вход и подтверждение профиля", "u": "https://dev.max.ru/docs/maxbusiness/connection/"}, "maxCreate": {"t": "MAX · создание и модерация бота", "u": "https://dev.max.ru/docs/chatbots/bots-create/create/"}, "maxToken": {"t": "MAX · где получить токен", "u": "https://dev.max.ru/docs/chatbots/bots-create/manage/"}, "gigaProject": {"t": "GigaChat API · проект физлица", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-create-project"}, "gigaKey": {"t": "GigaChat API · ключ авторизации", "u": "https://developers.sber.ru/docs/ru/gigachat/quickstart/ind-using-api"}, "gigaBusiness": {"t": "GigaChat API · для ИП и юрлиц", "u": "https://developers.sber.ru/docs/ru/gigachat/legal-quickstart"}, "maxApi": {"t": "MAX · доступ к API", "u": "https://dev.max.ru/docs/chatbots/bots-coding/prepare/"}, "gigaCert": {"t": "GigaChat API · сертификаты", "u": "https://developers.sber.ru/docs/ru/gigachat/certificates"}, "tls": {"t": "MDN · как работает HTTPS", "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"}, "chatgpt": {"t": "Открыть ChatGPT", "u": "https://chatgpt.com/"}, "claudeChat": {"t": "Открыть Claude", "u": "https://claude.ai/"}, "gigaPlatform": {"t": "Открыть GigaPlatform AI Studio", "u": "https://aistudio.giga.chat/"}, "gigaPlatformKey": {"t": "GigaPlatform · API-ключ", "u": "https://aistudio.giga.chat/api-keys"}, "gigaPlatformDocs": {"t": "GigaPlatform · инструкция по API", "u": "https://aistudio.giga.chat/docs/api"}, "gigaPlatformLimits": {"t": "GigaPlatform · лимиты и ошибки", "u": "https://aistudio.giga.chat/docs/api/errors"}, "gigaCheck": {"t": "Скачать проверку ключа для Mac", "u": "modul-5-proverka-klyucha.py"}, "upload522": {"t": "Скачать команду загрузки (.txt)", "u": "modul-5-2-2-zagruzka.txt", "download": true}, "cert522": {"t": "Скачать команду для сертификата (.txt)", "u": "modul-5-2-2-sertifikat.txt", "download": true}, "lesson522": {"t": "Перейти к уроку 5.2.2", "u": "https://tatevprofbuh.github.io/kurs-ai/modul-5.html#l1-part2"}, "guide522": {"t": "Пошаговая инструкция 5.2.2", "u": "modul-5-instruktsiya.html#lesson-522"}, "maxApi522": {"t": "Сертификаты и адрес API MAX", "u": "https://dev.max.ru/docs-api/changelog-api/"}};
 const LESSONS = [
  {
   "id": "l0",
@@ -364,7 +364,7 @@ const LESSONS = [
       "note": "В уроке 1.6 показан прежний кабинет Сбера. В 5.1 новый ключ получаем в GigaPlatform AI Studio. Порядок для новой и прежней схем зависит от вашей учебной сборки."
      },
      {
-      "note": "В 5.2 проверим свой VPS и разберём, как подготовиться к первому запуску бота. В 5.3 подключим 1С, а в 5.4 проверим работу службы и резервные копии."
+      "note": "В 5.2 составим ТЗ. В 5.2.2 проверим MAX и GigaChat на VPS. В 5.3 подключим учебную 1С, а в 5.4 сверим счёт и проверим работу службы."
      }
     ]
    },
@@ -601,7 +601,7 @@ const LESSONS = [
   "no": "5.2",
   "title": "Создаём своего первичника",
   "block": "Подготовка",
-  "can": "составить ТЗ, сверить свою 1С, выбрать VPS и понять, где настраивать запуск бота.",
+  "can": "составить ТЗ, сверить свою 1С и подготовить доступы к первому запуску.",
   "need": [
    "Codex или Claude Code",
    "Учебная 1С",
@@ -740,8 +740,8 @@ const LESSONS = [
          "Ключ получен и проверен. Известно, поддерживает ли учебная сборка этот способ авторизации."
         ],
         [
-         "Свой VPS",
-         "Характеристики сверены. Есть консоль, архив программы и инструкция к этой версии."
+         "VPS",
+         "Вы знаете, где открыть консоль. Первый запуск проверяем в уроке 5.2.2."
         ]
        ]
       }
@@ -753,7 +753,10 @@ const LESSONS = [
       }
      },
      {
-      "warn": "Ключи понадобятся после установки программы бота на VPS. Доступы к 1С готовьте отдельно."
+      "links": [
+       "lesson522",
+       "guide522"
+      ]
      }
     ],
     "short": false
@@ -789,92 +792,6 @@ const LESSONS = [
      }
     ],
     "short": false
-   },
-   {
-    "h": "Что делать после создания VPS",
-    "s": "Базовые требования и следующий шаг",
-    "c": [
-     {
-      "p": "VPS — виртуальный сервер. На нём работает программа бота, поэтому она может принимать сообщения MAX, даже когда ваш компьютер выключен. Если VPS уже создан, откройте его карточку в панели хостинга."
-     },
-     {
-      "table": {
-       "h": [
-        "Что проверить",
-        "Ориентир"
-       ],
-       "r": [
-        [
-         "Операционная система",
-         "Ubuntu 24.04 LTS"
-        ],
-        [
-         "Ресурсы",
-         "1 vCPU (виртуальное ядро), 2 ГБ оперативной памяти, 15–30 ГБ диска"
-        ],
-        [
-         "Доступ к серверу",
-         "Консоль в панели хостинга или SSH (вход на сервер со своего компьютера). Для SSH по внешнему IP нужен доступный публичный IP."
-        ],
-        [
-         "Доступ с сервера",
-         "HTTPS-соединение с API MAX, GigaPlatform AI Studio и адресом 1С, который даст ваш специалист."
-        ]
-       ]
-      }
-     },
-     {
-      "note": "Параметры приведены как ориентир для выбора тарифа. Можно сравнить предложения разных хостингов с теми же характеристиками."
-     },
-     {
-      "steps": [
-       "В карточке VPS сверьте систему, процессор, память и диск. Откройте консоль сервера.",
-       "Проверьте, что у вас есть установочный архив программы бота и инструкция именно к этой версии. Архив — файл с программой, которую нужно перенести на VPS и установить.",
-       "По инструкции к архиву перенесите его на VPS, установите программу и проверьте, что установка завершилась. Если пока есть только VPS, следующий шаг — получить архив с инструкцией. На пустом сервере вводить ключи ещё некуда."
-      ]
-     }
-    ],
-    "short": false
-   },
-   {
-    "h": "Куда вводить токен MAX и ключ AI Studio",
-    "s": "На своём VPS после установки программы",
-    "c": [
-     {
-      "p": "Оба значения вы получаете в 5.1, а вводите при настройке уже установленной программы на своём VPS. Откройте консоль сервера и выполните шаг настройки секретов из инструкции к вашей версии."
-     },
-     {
-      "table": {
-       "h": [
-        "Что вводим",
-        "Где взять",
-        "Куда вводим"
-       ],
-       "r": [
-        [
-         "Токен бота MAX",
-         "MAX для партнёров → «Чат-боты» → «Настройки» созданного бота",
-         "В настройку токена MAX. Так программа получает сообщения именно вашего бота."
-        ],
-        [
-         "API-ключ GigaPlatform AI Studio",
-         "AI Studio → «API-ключ»",
-         "В настройку ключа AI Studio, указанную в инструкции к совместимой версии. Так программа обращается к GigaChat."
-        ]
-       ]
-      }
-     },
-     {
-      "warn": "Пока поддержка ключа AI Studio в версии для этого урока не подтверждена. В старой настройке GigaChat используется Authorization Key и Scope. Если в вашей инструкции указаны эти поля, ключ AI Studio в них не вставляйте."
-     },
-     {
-      "p": "Храните значения в менеджере паролей. Вводите их в настройках программы на сервере. В чат Codex или Claude, в презентацию и в запись их не вставляйте."
-     },
-     {
-      "note": "После настройки запустите программу по инструкции и откройте личный чат своего бота в MAX. Отправьте проверочное сообщение из инструкции и дождитесь ответа. Ответ подтверждает связь с MAX. Чтение из 1С проверим в уроке 5.3."
-     }
-    ],
-    "short": false
    }
   ],
   "hw": {
@@ -882,9 +799,230 @@ const LESSONS = [
    "tasks": [
     "Составить ТЗ и выбрать ответственного",
     "Заполнить карту совместимости",
-    "Сверить VPS и проверить ответ своего бота в MAX после установки"
+    "Записать, какие доступы уже готовы и что нужно сделать в уроке 5.2.2"
    ],
-   "done": "ТЗ и карта совместимости заполнены, VPS выбран. Отмечено, отвечает ли бот в MAX или что ещё требуется для запуска."
+   "done": "ТЗ и карта совместимости заполнены. Вы знаете, какие доступы понадобятся для проверки в 5.2.2."
+  }
+ },
+ {
+  "id": "l1-part2",
+  "no": "5.2.2",
+  "title": "Подключаем MAX и GigaChat на VPS",
+  "block": "Подготовка",
+  "can": "запустить тестовую проверку на своём VPS, подключить токен MAX и ключ AI Studio и увидеть ответ GigaChat в личном чате бота.",
+  "need": [
+   "Тестовый VPS",
+   "Python 3",
+   "Токен отдельного бота MAX",
+   "Ключ AI Studio"
+  ],
+  "blocks": [
+   {
+    "h": "Откройте консоль своего VPS",
+    "s": "Панель хостинга · тестовый сервер",
+    "c": [
+     {
+      "p": "VPS — виртуальный сервер. В этой проверке на нём работает программа, которая получает одно сообщение из MAX, обращается к GigaChat и отправляет ответ в тот же чат."
+     },
+     {
+      "table": {
+       "h": [
+        "Что нужно",
+        "Как проверить"
+       ],
+       "r": [
+        [
+         "Сервер",
+         "Ubuntu 24.04 LTS, 1 виртуальное ядро, 1 ГБ оперативной памяти и 15 ГБ диска. Такой VPS использовали для разовой проверки на «Марке»."
+        ],
+        [
+         "Доступ",
+         "Веб-консоль VPS, Python 3 и исходящее HTTPS-соединение с MAX и AI Studio."
+        ],
+        [
+         "Бот MAX",
+         "Отдельный бот после модерации, его никнейм и токен. Для проверки используйте бота без уже запущенной программы и подписки на события."
+        ],
+        [
+         "GigaPlatform AI Studio",
+         "API-ключ, который вы проверили в уроке 5.1."
+        ]
+       ]
+      }
+     },
+     {
+      "steps": [
+       "Откройте карточку своего тестового VPS и убедитесь, что он в сети.",
+       "Откройте «Консоль» в панели хостинга и войдите под пользователем вашего VPS. Используйте данные входа из карточки сервера. Если видите приглашение оболочки со знаком $ или #, можно вводить команды.",
+       "Выполните проверку Python. Продолжайте, когда увидите строку «Python 3.…»."
+      ]
+     },
+     {
+      "prompt": {
+       "l": "В консоль VPS",
+       "t": "python3 --version"
+      }
+     }
+    ],
+    "short": true
+   },
+   {
+    "h": "Откройте ИИ-чат для подсказок",
+    "s": "Один шаг за раз",
+    "c": [
+     {
+      "p": "Откройте свой ИИ-чат, приложите эту инструкцию или скопируйте нужный раздел. Отправьте промпт ниже. Действия вы выполняете в той программе, которую указывает шаг."
+     },
+     {
+      "prompt": {
+       "l": "В ИИ-чат",
+       "t": "Помоги мне пройти урок 5.2.2 и проверить связь MAX и GigaChat через мой тестовый VPS. Используй пошаговую инструкцию, которую я приложу. Сначала спроси, открыла ли я консоль своего тестового VPS и вижу ли строку команд. Затем веди по одному действию: проверить Python, загрузить файл, подготовить сертификат, запустить проверку, ввести доступы, выбрать модель, отправить контрольную фразу и получить ответ в MAX.\n\nНа каждом шаге скажи, в каком окне я работаю, что мне нажать или какую команду из инструкции выполнить и по какой строке понять, что всё прошло. После каждого шага жди моего результата. Не запрашивай пароль, токен MAX или ключ AI Studio. Я введу их сама в консоли. Не подключай 1С и не выполняй действия на сервере за меня. Если есть ошибка, попроси последние строки вывода без секретов. Считай проверку завершённой, когда я увижу ответ GigaChat в личном чате с тестовым ботом."
+      }
+     }
+    ],
+    "short": true
+   },
+   {
+    "h": "Загрузите файл через веб-консоль",
+    "s": "Из файла на компьютере → в консоль VPS",
+    "c": [
+     {
+      "links": [
+       "upload522"
+      ]
+     },
+     {
+      "steps": [
+       "Скачайте текстовый файл и откройте его как обычный текст. Скопируйте всё его содержимое.",
+       "Вернитесь в консоль своего тестового VPS. Вставьте скопированную команду и дождитесь завершения вставки. Используйте сочетание клавиш из подсказки рядом с консолью. В нашем показе работало Ctrl + Shift + V. При необходимости нажмите Enter.",
+       "Дождитесь строки «Файл проверки сохранён в домашней папке» и возвращения к командной строке."
+      ]
+     },
+     {
+      "note": "Если после вставки видите только знак > и строка о сохранении не появилась, нажмите Ctrl + C и вставьте файл целиком повторно."
+     }
+    ],
+    "short": true
+   },
+   {
+    "h": "Подготовьте сертификат HTTPS",
+    "s": "Один раз на этом VPS",
+    "c": [
+     {
+      "p": "Для соединения с API MAX нужен сертификат Минцифры. В проверке его подключаем к программе отдельным файлом. Проверка HTTPS остаётся включённой."
+     },
+     {
+      "links": [
+       "cert522",
+       "maxApi522"
+      ]
+     },
+     {
+      "steps": [
+       "Откройте скачанный текстовый файл с командой для сертификата. Скопируйте весь текст и вставьте в консоль VPS.",
+       "Дождитесь сообщения «Отпечаток сертификата Минцифры совпал». Копировать блок сертификата отдельно не требуется."
+      ]
+     }
+    ],
+    "short": true
+   },
+   {
+    "h": "Запустите проверку и введите ключи",
+    "s": "Веб-консоль VPS",
+    "c": [
+     {
+      "prompt": {
+       "l": "В консоль VPS · выбрать модель из своего списка",
+       "t": "python3 ~/modul-5-2-proverka-svyazi.py --ca-file ~/mark-russian-root-ca.crt"
+      }
+     },
+     {
+      "steps": [
+       "На строке «Токен бота MAX» вставьте токен отдельного тестового бота из его настроек в MAX для партнёров. Нажмите Enter.",
+       "После сообщения «MAX: токен принят. Бот @…» сверьте никнейм с карточкой. Введите этот никнейм. Это значение после @, его MAX показывает отдельно от названия бота.",
+       "На строке «API-ключ GigaPlatform AI Studio» вставьте ваш ключ AI Studio и нажмите Enter. Ввод обоих секретов скрыт."
+      ]
+     },
+     {
+      "note": "Появится список моделей, доступных по вашему ключу. Наберите номер текстовой модели. Если удобнее сразу указать её точное имя, используйте вариант ниже. Он подходит, когда эта модель есть в вашем списке."
+     },
+     {
+      "prompt": {
+       "l": "Вариант запуска с моделью из нашего показа",
+       "t": "python3 ~/modul-5-2-proverka-svyazi.py --ca-file ~/mark-russian-root-ca.crt --model GigaChat-4-37B-A4B"
+      }
+     },
+     {
+      "warn": "В ИИ-чат можно передать текст ошибки или статус. Значения токена и ключа вводите только в консоли VPS по приглашению программы."
+     }
+    ],
+    "short": true
+   },
+   {
+    "h": "Получите ответ в личном чате MAX",
+    "s": "Проверяем всю связку",
+    "c": [
+     {
+      "steps": [
+       "После выбора модели консоль покажет контрольную фразу «Проверка …». Скопируйте свою фразу целиком.",
+       "Откройте личный чат своего тестового бота в приложении MAX. Если есть кнопка «Начать», нажмите. Отправьте фразу в течение двух минут.",
+       "Дождитесь ответа «Ответ GigaChat: …». Программа завершится после одной отправки. Для повтора запустите её снова и возьмите новую контрольную фразу."
+      ]
+     },
+     {
+      "quote": "Ответ GigaChat: Связь с GigaChat установлена."
+     },
+     {
+      "note": "Такой ответ получили на VPS «Марк». Он подтверждает весь пробный обмен с моделью через MAX. Для этой проверки доступ к 1С не требуется."
+     }
+    ],
+    "short": true
+   },
+   {
+    "h": "Если проверка остановилась",
+    "s": "Сверьте последнее сообщение в консоли",
+    "c": [
+     {
+      "table": {
+       "h": [
+        "Что увидели",
+        "Что сделать"
+       ],
+       "r": [
+        [
+         "Ошибка сертификата HTTPS",
+         "Запустите шаг 4 и убедитесь, что команда запуска содержит параметр --ca-file. Если ошибка повторится, передайте её текст без токена и ключа."
+        ],
+        [
+         "Никнеймы не совпали",
+         "Сверьте никнейм с карточкой своего тестового бота. Название, которое читает пользователь, может отличаться."
+        ],
+        [
+         "Программа не приняла номер модели",
+         "Повторите ввод. При необходимости запустите программу с --model и точным идентификатором из вашего списка."
+        ],
+        [
+         "Контрольная фраза не получена",
+         "Проверьте личный чат и текущую фразу. При повторном запуске она меняется."
+        ]
+       ]
+      }
+     },
+     {
+      "note": "Перед уроком 5.3 подготовьте постоянную версию программы с поддержкой вашего способа подключения к GigaChat и отдельный доступ к учебной 1С. Разовая проверка завершается сама после ответа."
+     }
+    ],
+    "short": true
+   }
+  ],
+  "hw": {
+   "t": "Проверьте <em>результат</em>",
+   "tasks": [
+    "Файл проверки сохранён на тестовом VPS",
+    "MAX принял токен, AI Studio показала список моделей",
+    "В личном чате получен ответ GigaChat"
+   ],
+   "done": "контрольная фраза из консоли дошла до бота, а ответ GigaChat вернулся в тот же личный чат."
   }
  },
  {
@@ -1421,7 +1559,7 @@ const LESSONS = [
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-const link = k => `<a class="go" href="${L[k].u}" ${k==="gigaCheck"?"download":'target="_blank" rel="noopener"'}>${esc(L[k].t)}</a>`;
+const link = k => `<a class="go" href="${L[k].u}" ${(k==="gigaCheck" || L[k].download)?"download":'target="_blank" rel="noopener"'}>${esc(L[k].t)}</a>`;
 const cell = v => typeof v==='string' && v[0]==='@' ? link(v.slice(1)) : v;
 let view = '';
 
@@ -1503,12 +1641,13 @@ function studyShow(id,fast=false,start=0){
  const items=fast?all.filter(a=>a.b.short):all;
  let pos=items.findIndex(a=>a.l.id===id&&a.i>=start);if(pos<0)pos=items.map(a=>a.l.id).lastIndexOf(id);
  const dlg=document.createElement('dialog');dlg.id='lessonShow';dlg.setAttribute('aria-label','AI-ПЕРВИЧНИК. Техническая подготовка и практика');
- dlg.innerHTML='<div class="bar"><select aria-label="Шаг урока">'+items.map(({l,b,i},k)=>`<option value="${k}">${l.no} · ${i+1}. ${esc(b.h)}</option>`).join('')+'</select><div><button class="btn" id="modeShow">'+(fast?'Все шаги':'Кратко')+'</button><button class="btn" id="linksShow">Сервисы</button><a class="go" href="modul-5-instruktsiya.html" target="_blank" rel="noopener">Инструкция</a><button class="btn" id="backStep">← Назад</button> <button class="btn primary" id="nextStep">Далее →</button> <button class="btn" id="endShow">Закрыть</button></div></div><article></article>';
+ dlg.innerHTML='<div class="bar"><select aria-label="Шаг урока">'+items.map(({l,b,i},k)=>`<option value="${k}">${l.no} · ${i+1}. ${esc(b.h)}</option>`).join('')+'</select><div><button class="btn" id="modeShow">'+(fast?'Все шаги':'Кратко')+'</button><button class="btn" id="linksShow">Сервисы</button><a class="go" id="showGuide" href="modul-5-instruktsiya.html" target="_blank" rel="noopener">Инструкция</a><button class="btn" id="backStep">← Назад</button> <button class="btn primary" id="nextStep">Далее →</button> <button class="btn" id="endShow">Закрыть</button></div></div><article></article>';
  document.body.appendChild(dlg);dlg.querySelector('#modeShow').title='Переключить между кратким показом и полной инструкцией';
  const pick=dlg.querySelector('select');
  function draw(n){
   if(!items[n])return;
   delete dlg.querySelector("article").dataset.svc;pos=n;pick.value=String(n);const {b,l,i}=items[n];
+  $('#showGuide').href=l.id==='l1-part2'?'modul-5-instruktsiya.html#lesson-522':'modul-5-instruktsiya.html';
   dlg.querySelector('article').innerHTML=`<div class="rubrics"><span class="rubric t">ТАТЕВ · ${l.no} · ${fast?'Кратко':'Шаг'} ${items.slice(0,n+1).filter(a=>a.l.id===l.id).length} из ${items.filter(a=>a.l.id===l.id).length}</span><span class="rubric b">${esc(b.s)}</span></div><h2>${esc(b.h)}</h2><div class="bb">${b.c.map(piece).join('')}</div>`;
   dlg.querySelector('.bar').style.setProperty('--pct',((n+1)/items.length*100)+'%');
   $('#backStep').disabled=n===0;$('#nextStep').textContent=n===items.length-1?'Завершить':'Далее →';
