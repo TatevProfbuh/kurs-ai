@@ -1636,6 +1636,85 @@ const LESSONS = [
      }
     ],
     "short": true
+   },
+   {
+    "h": "Паспорт, промпт и инструкция",
+    "s": "Материалы к итоговому уроку",
+    "c": [
+     {
+      "cards": [
+       {
+        "tag": true,
+        "tg": "PDF",
+        "h": "Паспорт Нео",
+        "p": "Начните с паспорта: по нему разбираем задачи помощника, роли клиента и бухгалтера, а также момент подтверждения записи.",
+        "file": "Ученикам/Нео — для платформы/01 — Паспорт Нео.pdf"
+       },
+       {
+        "tag": true,
+        "tg": "TXT",
+        "h": "Промпт для Codex",
+        "p": "Скопируйте задание в отдельный проект. Codex соберёт структуру бота, сценарии и тесты. Первую проверку выполните на вымышленных данных.",
+        "file": "Ученикам/Нео — для платформы/02 — Промпт для Codex.txt"
+       },
+       {
+        "tag": true,
+        "tg": "DOCX",
+        "h": "Подключение к 1С, MAX и GigaChat",
+        "p": "Откройте после подготовки проекта. Сначала настройте чтение из 1С, затем подключите MAX и GigaChat и проверьте каждый сервис отдельно.",
+        "file": "Ученикам/Нео — для платформы/03 — Подключение бота к 1С, MAX и GigaChat.docx"
+       }
+      ]
+     },
+     {
+      "reveal": {
+       "q": "Показать, в каком порядке пользоваться файлами",
+       "a": "<b>Паспорт</b> — понять задачу и границы доступа. <b>Промпт</b> — собрать учебный проект и запустить локальные тесты. <b>Инструкция</b> — подключить свои учебные сервисы и проверить заявку в MAX."
+      }
+     },
+     {
+      "p": "<a class=\"btn\" href=\"neo-guide-5-4.md\" download=\"NEO_WORKFLOW.md\">Скачать инструкцию Нео (Markdown)</a> <a class=\"btn\" href=\"modul-5-instruktsiya.html#step-5\" target=\"_blank\" rel=\"noopener\">Открыть пошаговую практику</a>"
+     }
+    ],
+    "short": true
+   },
+   {
+    "h": "Как выглядит готовый результат",
+    "s": "Итог модуля 5",
+    "c": [
+     {
+      "p": "<b>Учебный пример.</b> Две консультации по 6 000 ₽. Итого 12 000 ₽. Сверяем одну заявку по тому же покупателю в MAX и в 1С."
+     },
+     {
+      "table": {
+       "h": [
+        "Где показать",
+        "Что должно быть видно"
+       ],
+       "r": [
+        [
+         "MAX · заявка клиента",
+         "Один покупатель, две консультации, цена 6 000 ₽ за каждую."
+        ],
+        [
+         "MAX · предпросмотр для бухгалтера",
+         "Продавец, покупатель, позиции, ставка НДС и итог. Ответственный подтверждает создание один раз."
+        ],
+        [
+         "1С · Счета покупателям",
+         "Один непроведённый счёт. Сверяем номер и дату, покупателя, две консультации и итог 12 000 ₽."
+        ]
+       ]
+      }
+     },
+     {
+      "note": "Если услуги пока нет, покажите в блоке «Если услуги нет в 1С» пример диалога. В реальном прогоне проверьте также, что появилась ровно одна карточка услуги."
+     },
+     {
+      "p": "Когда учебная проверка пройдена, повторите те же действия со своим подключением к 1С и проверьте, какая организация привязана к чату клиента."
+     }
+    ],
+    "short": true
    }
   ],
   "hw": {
@@ -1668,7 +1747,7 @@ function piece(x){
   if(x.tree) return `<div class="tree">${x.tree}</div>`;
   if(x.flow) return `<div class="flowline">${x.flow.map((f,i)=>`${i?'<i>→</i>':''}<span class="${i===x.flow.length-1?'acc':''}">${esc(f)}</span>`).join('')}</div>`;
   if(x.links) return `<div class="links">${x.links.map(link).join('')}</div>`;
-  if(x.cards) return `<div class="cards">${x.cards.map(c=>`<div class="card ${c.k||''}">${c.tag?`<span class="tag ${c.tag}">${esc(c.tg)}</span>`:''}<h4>${esc(c.h)}</h4><p>${c.p}</p>${c.go?link(c.go):''}</div>`).join('')}</div>`;
+  if(x.cards) return `<div class="cards">${x.cards.map(c=>`<div class="card ${c.k||''}">${c.tag?`<span class="tag ${c.tag}">${esc(c.tg)}</span>`:''}<h4>${esc(c.h)}</h4><p>${c.p}</p>${c.go?link(c.go):''}${c.file&&location.protocol==='file:'?`<a href="${esc(encodeURI(c.file))}" target="_blank" rel="noopener">Открыть файл</a>`:''}</div>`).join('')}</div>`;
   if(x.split) return `<div class="split">${x.split.map(s=>`<div><div class="sl ${s.no?'no':''}">${esc(s.l)}</div><ul>${s.ul.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`;
   if(x.table) return `<div class="tw"><table><thead><tr>${x.table.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.table.r.map(r=>`<tr>${r.map(c=>`<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if(x.tabs){ const ks=Object.keys(x.tabs); return `<div class="tabs" data-tabs><div class="tl" role="tablist">${ks.map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-k="${i}">${esc(k)}</button>`).join('')}</div>${ks.map((k,i)=>`<div class="tp" data-p="${i}" ${i?'hidden':''}>${Array.isArray(x.tabs[k])?x.tabs[k].map(piece).join(''):x.tabs[k]}</div>`).join('')}</div>`; }
